@@ -6,6 +6,32 @@
 
 ---
 
+## 🖼️ 界面预览
+
+### Windows 桌面版（液态玻璃主面板 & 每日 10 秒倒计时确认窗）
+
+<table>
+  <tr>
+    <td align="center" width="68%">
+      <img src="./docs/images/desktop-dashboard.webp" alt="Windows 桌面版主界面" />
+      <br /><sub>Windows 桌面版 · 液态玻璃主面板</sub>
+    </td>
+    <td align="center" width="32%">
+      <img src="./docs/images/desktop-countdown.webp" alt="每日 00:01 10秒倒计时确认弹窗" />
+      <br /><sub>每日定时 · 10 秒倒计时确认窗</sub>
+    </td>
+  </tr>
+</table>
+
+### Android 原生版（手机竖屏 & 平板横屏双栏自适应）
+
+<p align="center">
+  <img src="./docs/images/android-tablet.webp" alt="Android 平板横屏双栏原生界面" width="90%" />
+  <br /><sub>Android 原生液态玻璃 UI（平板横屏双栏展示，手机自动切换紧凑单栏）</sub>
+</p>
+
+---
+
 ## ✨ 功能特性
 
 | 功能 | Windows 桌面版 (`desktop/`) | Android 手机/平板版 (`android/`) |
