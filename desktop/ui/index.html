@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抖音自动续火花助手</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-main">
+  <!-- Living Liquid Aurora Mesh Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="noise-layer"></div>
+  </div>
+
+  <!-- Floating Dynamic Island Toast -->
+  <div id="toast" class="glass-toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">就绪</span>
+  </div>
+
+  <!-- ===================== MAIN APPLICATION SHELL ===================== -->
+  <div id="mainApp" class="app-shell">
+    <!-- Custom Frameless Liquid Glass Header -->
+    <header class="glass-topbar">
+      <div class="brand pywebview-drag-region" style="flex:1; min-width:170px;">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12.3 2.2c.4 3.3 3.7 4.9 5.2 8.2 1.1 2.4.7 5.6-1.2 7.7-1.4 1.6-3.4 2.5-5.3 2.5-3.9 0-6.8-3-6.8-6.9 0-2.5 1.3-4.8 3.2-6.3.2 1.6.9 2.5 1.9 2.9-.5-2.9.6-6 3-8.1Z" fill="url(#flameGrad)"/>
+            <path d="M12.2 11.8c.5 1.5 1.9 2.3 2.2 4 .2 1.5-.8 3-2.5 3-1.6 0-2.7-1.2-2.7-2.8 0-1.6 1.2-2.9 3-4.2Z" fill="#FFE680"/>
+            <defs>
+              <linearGradient id="flameGrad" x1="12" y1="2" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF3B6B"/>
+                <stop offset="1" stop-color="#FF8A2B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">抖音续火花助手</div>
+        </div>
+      </div>
+
+      <!-- Animated iOS Liquid Glass Segmented Tab Bar -->
+      <nav class="segmented-nav no-drag" id="mainNav" role="tablist">
+        <div class="seg-thumb" id="navThumb"></div>
+        <button class="seg-btn active" data-tab="dashboard" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span>续火花</span>
+        </button>
+        <button class="seg-btn" data-tab="settings" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>设置与定时</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right" style="flex:1; justify-content:flex-end;">
+        <div class="pywebview-drag-region" style="flex:1; height:30px;"></div>
+        <div class="today-pill" title="今日已续火花的好友数量">
+          <span class="pulse-dot"></span>
+          <span>今日已发 <strong id="todayCount">0</strong> 人</span>
+        </div>
+        <button class="win-ctrl" id="btnMin" title="最小化" aria-label="最小化">
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="win-ctrl win-close" id="btnClose" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="viewport">
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <!-- Hero Action Glass Card -->
+        <div class="glass-card hero-card interactive-glass">
+          <div class="hero-top">
+            <div class="hero-actions-primary">
+              <button class="liquid-btn btn-hero" id="btnSend">
+                <span class="btn-sheen"></span>
+                <span class="btn-icon" id="btnSendIcon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                </span>
+                <span class="btn-label" id="btnSendText">立即续火花</span>
+              </button>
+
+              <button class="liquid-btn btn-danger hidden" id="btnStop">
+                <span class="btn-sheen"></span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>
+                <span>紧急停止</span>
+              </button>
+            </div>
+
+            <div class="hero-actions-secondary">
+              <button class="liquid-btn btn-glass btn-cyan" id="btnDryRun">
+                <span class="btn-sheen"></span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/></svg>
+                <span>演习扫描</span>
+              </button>
+              <button class="liquid-btn btn-glass" id="btnLogin">
+                <span class="btn-sheen"></span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                <span>登录 / 同步</span>
+              </button>
+              <button class="liquid-btn btn-glass btn-subtle" id="btnInspect">
+                <span class="btn-sheen"></span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>页面诊断</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-pill">
+              <span class="stat-label">已扫描会话</span>
+              <span class="stat-val" id="statScanned">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">命中目标</span>
+              <span class="stat-val accent-cyan" id="statMatched">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">本次成功发送</span>
+              <span class="stat-val accent-coral" id="statSent">0</span>
+            </div>
+            <div class="stat-pill stat-schedule">
+              <span class="stat-label">每日自动定时</span>
+              <span class="stat-val stat-val-sm" id="dashSchedText">检测中...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Interactive Quick Cards -->
+        <div class="quick-grid">
+          <!-- Favorite Sticker Card -->
+          <div class="glass-card quick-card interactive-glass">
+            <div class="quick-card-head">
+              <span class="card-kicker">发送表情</span>
+              <span class="chip" id="stickerLockChip">按位置发送</span>
+            </div>
+            <div class="sticker-summary">
+              <div class="sticker-thumb-wrap" id="dashStickerPreview" title="点击自选收藏表情">
+                <span class="thumb-placeholder">#1</span>
+              </div>
+              <div class="sticker-meta">
+                <div class="sticker-title">收藏第 <strong id="dashStickerIdx">1</strong> 个表情</div>
+                <div class="sticker-desc">跟随当前登录抖音账号自动同步</div>
+                <div class="stepper-row">
+                  <button class="mini-pill" id="btnStickerDec" title="上一个">−</button>
+                  <button class="mini-pill" id="btnStickerInc" title="下一个">+</button>
+                  <button class="liquid-btn btn-sm btn-cyan-soft" id="btnOpenStickers">
+                    <span class="btn-sheen"></span>
+                    <span>自选表情 ›</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Friends Card -->
+          <div class="glass-card quick-card interactive-glass">
+            <div class="quick-card-head">
+              <span class="card-kicker">发送对象</span>
+              <span class="chip chip-cyan" id="scopeModeChip">全部有火花</span>
+            </div>
+            <div class="scope-summary">
+              <div class="scope-title" id="dashScopeTitle">全部有火花好友</div>
+              <div class="scope-desc" id="dashScopeDesc">自动发送给私信中亮着、熄灭、重燃中的全部火花好友</div>
+              <div class="scope-actions">
+                <button class="liquid-btn btn-sm btn-cyan-soft" id="btnOpenFriends">
+                  <span class="btn-sheen"></span>
+                  <span>勾选指定好友 ›</span>
+                </button>
+                <button class="liquid-btn btn-sm btn-ghost" id="btnJumpSettings">
+                  <span>切换范围</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Execution Log Glass Card -->
+        <div class="glass-card log-card">
+          <div class="log-head">
+            <div class="status-indicator">
+              <span class="status-dot ready" id="statusDot"></span>
+              <span class="status-text" id="statusText">就绪 · 手动点击可随时重复发送，当天发过一次后定时任务自动跳过</span>
+            </div>
+            <div class="log-tools">
+              <button class="mini-pill" id="btnClearLog">清空</button>
+              <button class="mini-pill pill-amber" id="btnResetToday">重置今日记录</button>
+              <button class="mini-pill" id="btnOpenData">数据目录</button>
+            </div>
+          </div>
+          <div class="log-console" id="logConsole"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SETTINGS & SCHEDULE ==================== -->
+      <section class="tab-panel" id="tab-settings">
+        <!-- Scope & Whitelist / Blacklist Card -->
+        <div class="glass-card settings-card interactive-glass">
+          <div class="section-head">
+            <div>
+              <div class="section-title">发送范围与好友名单</div>
+              <div class="section-sub">自由选择发给全部有火花好友，或仅发给指定的部分好友</div>
+            </div>
+            <div class="segmented-inline" id="scopeSegmented">
+              <div class="seg-thumb" id="scopeThumb"></div>
+              <button class="seg-btn active" data-scope="all_spark">全部有火花好友</button>
+              <button class="seg-btn" data-scope="whitelist">仅指定部分好友</button>
+            </div>
+          </div>
+
+          <div id="scopeAllBox" class="scope-panel">
+            <label class="field-label">排除黑名单（可选，多个好友用逗号分隔）</label>
+            <input type="text" id="inputBlacklist" class="glass-input" placeholder="例如：张三, 某工作群（留空表示不排除任何人）" />
+          </div>
+
+          <div id="scopeWlBox" class="scope-panel hidden">
+            <div class="wl-top-row">
+              <label class="field-label">指定发送好友（支持勾选或用逗号手动输入昵称）</label>
+              <label class="ios-switch-row">
+                <span>仅在有火花时发送</span>
+                <input type="checkbox" id="chkWlSparkOnly" class="ios-switch" checked />
+              </label>
+            </div>
+            <div class="input-with-btn">
+              <input type="text" id="inputWhitelist" class="glass-input" placeholder="点右侧按钮勾选好友，或输入昵称用逗号分隔" />
+              <button class="liquid-btn btn-sm btn-cyan-soft" id="btnOpenFriends2">
+                <span class="btn-sheen"></span>
+                <span>👥 勾选好友</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Speed & Sticker Lock Card -->
+        <div class="glass-card settings-card interactive-glass">
+          <div class="section-head">
+            <div>
+              <div class="section-title">发送速度与表情锁定</div>
+              <div class="section-sub">日常自动运行建议保持 1.2~3 秒随机间隔，自然流畅又稳妥</div>
+            </div>
+            <div class="preset-pills">
+              <button class="mini-pill" data-preset="0.4,0.8">⚡ 极速</button>
+              <button class="mini-pill pill-cyan" data-preset="1.2,2.2">🛡️ 推荐</button>
+              <button class="mini-pill" data-preset="3.0,5.0">🐢 保守</button>
+            </div>
+          </div>
+
+          <div class="settings-row-grid">
+            <div class="field-group">
+              <label class="field-label">发送间隔（秒）</label>
+              <div class="range-inputs">
+                <input type="number" id="inputMinDelay" class="glass-input num-input" step="0.1" min="0" />
+                <span class="range-sep">~</span>
+                <input type="number" id="inputMaxDelay" class="glass-input num-input" step="0.1" min="0" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">收藏表情序号</label>
+              <div class="range-inputs">
+                <input type="number" id="inputStickerIdx" class="glass-input num-input" min="1" max="100" />
+                <button class="liquid-btn btn-sm btn-glass" id="btnOpenStickers2">
+                  <span>浏览表情</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group field-switch">
+              <label class="ios-switch-row">
+                <div>
+                  <div class="switch-title">锁定当前表情</div>
+                  <div class="switch-sub">以后新增收藏时不顺延错位</div>
+                </div>
+                <input type="checkbox" id="chkLockSticker" class="ios-switch" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Schedule Card -->
+        <div class="glass-card settings-card interactive-glass">
+          <div class="section-head">
+            <div>
+              <div class="section-title">每日定时自动提醒（Windows 任务计划）</div>
+              <div class="section-sub" id="schedStatusDetail">正在读取定时任务状态...</div>
+            </div>
+            <button class="liquid-btn btn-sm btn-glass" id="btnPreviewCountdown">
+              <span class="btn-sheen"></span>
+              <span>⏱️ 预览倒计时弹窗</span>
+            </button>
+          </div>
+
+          <div class="schedule-controls">
+            <div class="field-group">
+              <label class="field-label">每日触发时间</label>
+              <input type="time" id="inputSchedTime" class="glass-input time-input" value="00:01" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">确认倒计时（秒）</label>
+              <input type="number" id="inputCountdown" class="glass-input num-input" min="3" max="60" value="10" />
+            </div>
+            <div class="schedule-btn-group">
+              <button class="liquid-btn btn-sm btn-emerald" id="btnEnableSched">
+                <span class="btn-sheen"></span>
+                <span>开启 / 更新定时</span>
+              </button>
+              <button class="liquid-btn btn-sm btn-ghost" id="btnRemoveSched">
+                <span>关闭定时</span>
+              </button>
+              <button class="liquid-btn btn-sm btn-hero-sm" id="btnSaveSettings">
+                <span class="btn-sheen"></span>
+                <span>保存全部设置</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== COUNTDOWN MODAL SHELL (--scheduled) ===================== -->
+  <div id="countdownApp" class="countdown-shell hidden">
+    <div class="cd-topbar">
+      <div class="cd-badge pywebview-drag-region" style="flex:1; margin-right:10px;">
+        <span class="pulse-dot"></span>
+        <span>每日自动续火花提醒</span>
+      </div>
+      <button class="win-ctrl win-close no-drag" id="btnCdClose" title="取消并关闭">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cd-body">
+      <div class="ring-wrap">
+        <svg class="cd-ring" viewBox="0 0 140 140">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF2C55" />
+              <stop offset="55%" stop-color="#FF8A2B" />
+              <stop offset="100%" stop-color="#25F4EE" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="70" cy="70" r="58" />
+          <circle class="ring-progress" id="cdRingCircle" cx="70" cy="70" r="58" />
+        </svg>
+        <div class="ring-center">
+          <div class="ring-num" id="cdNum">10</div>
+          <div class="ring-unit">秒后开始</div>
+        </div>
+      </div>
+
+      <div class="cd-desc" id="cdDesc">即将打开浏览器为有火花好友发送自选收藏表情，不想发可直接取消。</div>
+
+      <div class="cd-actions">
+        <button class="liquid-btn btn-hero-sm" id="btnCdNow">
+          <span class="btn-sheen"></span>
+          <span>立即开始</span>
+        </button>
+        <button class="liquid-btn btn-glass" id="btnCdCancel">
+          <span class="btn-sheen"></span>
+          <span>取消 (Esc)</span>
+        </button>
+        <button class="liquid-btn btn-ghost" id="btnCdPanel">
+          <span>主面板</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SHEET MODAL 1: STICKER PICKER ===================== -->
+  <div class="modal-backdrop" id="stickerModal" aria-hidden="true">
+    <div class="glass-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">自选收藏表情包</div>
+          <div class="sheet-sub" id="stickerModalSub">点击任意表情即可切换，自动跟随当前登录抖音账号</div>
+        </div>
+        <div class="sheet-head-actions">
+          <button class="liquid-btn btn-sm btn-cyan-soft" id="btnSyncStickers">
+            <span class="btn-sheen"></span>
+            <span id="syncStickersLabel">🔄 同步当前账号收藏</span>
+          </button>
+          <button class="win-ctrl" data-close-modal="stickerModal" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SHEET MODAL 2: FRIEND PICKER ===================== -->
+  <div class="modal-backdrop" id="friendModal" aria-hidden="true">
+    <div class="glass-sheet glass-sheet-md">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">勾选指定发送好友</div>
+          <div class="sheet-sub" id="friendModalSub">带 🔥 标志的有火花好友排在最前面</div>
+        </div>
+        <div class="sheet-head-actions">
+          <button class="liquid-btn btn-sm btn-cyan-soft" id="btnSyncFriends">
+            <span class="btn-sheen"></span>
+            <span id="syncFriendsLabel">🔄 刷新好友列表</span>
+          </button>
+          <button class="win-ctrl" data-close-modal="friendModal" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet-toolbar">
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="friendSearch" placeholder="搜索好友或群聊昵称..." />
+        </div>
+        <button class="mini-pill pill-amber" id="btnSelAllSpark">全选有火花</button>
+        <button class="mini-pill" id="btnClearFriends">清空</button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="friend-list" id="friendList"></div>
+      </div>
+
+      <div class="sheet-foot">
+        <span class="foot-count" id="friendPickedCount">已选 0 位好友</span>
+        <div class="foot-btns">
+          <button class="liquid-btn btn-sm btn-ghost" data-close-modal="friendModal">取消</button>
+          <button class="liquid-btn btn-sm btn-hero-sm" id="btnConfirmFriends">
+            <span class="btn-sheen"></span>
+            <span>保存指定名单</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

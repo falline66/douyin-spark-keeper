@@ -1,0 +1,31 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Build & Release artifacts
+build/
+dist/
+*.spec
+*.exe
+*.apk
+*.zip
+
+# Personal Runtime Data & Secrets (NEVER commit!)
+edge_profile/
+logs/
+sticker_cache/
+config.json
+sent_history.json
+friends_cache.json
+*.keystore
+*.jks
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

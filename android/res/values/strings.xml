@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">抖音续火花助手</string>
+    <string name="a11y_service_label">抖音续火花助手 · 自动发送服务</string>
+    <string name="a11y_service_desc">用于自动打开抖音消息列表、识别有火花的好友并发送你选定的收藏表情包（仅在点击开始或每日倒计时确认后运行）。</string>
+</resources>
